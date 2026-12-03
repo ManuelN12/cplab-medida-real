@@ -1,0 +1,81 @@
+﻿FUNCTION_BLOCK "FB_Cinta"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+   VAR 
+      Etapa : Int;
+      T_Asentar {InstructionName := 'TON_TIME'; LibVersion := '1.0'; S7_SetPoint := 'False'} : TON_TIME;   // Temporizador de 250ms de la etapa 2
+      T_Stopper {InstructionName := 'TON_TIME'; LibVersion := '1.0'} : TON_TIME;
+   END_VAR
+
+
+BEGIN
+	// ===== 1. FORZADO: emergencia -> etapa 0 =====
+	IF "DB_Senales".Emergencia THEN
+	    #Etapa := 0;
+	END_IF;
+	
+	// ===== TEMPORIZADOR "250 ms/X2" =====
+	// Cuenta mientras la etapa 2 está activa; T_Asentar.Q se pone a 1 a los 250 ms
+	#T_Asentar(IN := (#Etapa = 2),
+	           PT := T#250ms);
+	
+	#T_Stopper(IN := (#Etapa = 4),
+	           PT := T#500ms);
+	// ===== 2. TRANSICIONES =====
+	CASE #Etapa OF
+	    0:  // Reposo
+	        IF "DB_Senales".Posicionar THEN
+	            #Etapa := 1;
+	        END_IF;
+	        
+	    1:  // Hacia el stopper
+	        IF "iInd_0" THEN
+	            #Etapa := 2;
+	        END_IF;
+	        
+	    2:  // Asentar palet
+	        IF #T_Asentar.Q THEN
+	            #Etapa := 3;
+	        END_IF;
+	        
+	    3:  // Palet en posición
+	        IF "DB_Senales".Evacuar THEN
+	            #Etapa := 4;
+	        END_IF;
+	        
+	    4:
+	        IF #T_Stopper.Q THEN
+	            #Etapa := 5;
+	        END_IF;   // 500 ms para que baje el stopper
+	        
+	    5:  // Pasar el stopper: cinta + stopper abajo
+	        IF NOT "iInd_0" THEN            // el palet ya no está en el stopper
+	            #Etapa := 6;
+	        END_IF;
+	        
+	    6:  // Stopper arriba (para al siguiente palet), la cinta sigue
+	        IF "iPaletDer" THEN
+	            #Etapa := 7;
+	        END_IF;
+	        
+	    7:  // Saliendo
+	        IF NOT "iPaletDer" THEN
+	            #Etapa := 8;
+	        END_IF;
+	        
+	    8:  // Palet fuera
+	        IF NOT "DB_Senales".Evacuar THEN
+	            #Etapa := 0;
+	        END_IF;
+	END_CASE;
+	
+	// ===== 3. ACCIONES =====
+	"oCintaDer" := (#Etapa = 1) OR (#Etapa = 2) OR (#Etapa = 5) OR (#Etapa = 6) OR (#Etapa = 7);
+	"oStopperAbajo" := (#Etapa = 4) OR (#Etapa = 5);
+	"oCintaIzq" := FALSE;      // nunca se usa en esta estación
+	"oCintaLenta" := FALSE;    // nunca se usa en esta estación
+	
+	"DB_Senales".PaletPosicionado := (#Etapa = 3);
+	"DB_Senales".PaletEvacuado := (#Etapa = 8);
+END_FUNCTION_BLOCK
+

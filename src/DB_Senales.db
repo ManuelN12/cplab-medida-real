@@ -1,0 +1,30 @@
+﻿DATA_BLOCK "DB_Senales"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+   VAR 
+      Emergencia : Bool;
+      CicloManual : Bool;
+      CicloAuto : Bool;
+      FinCiclo : Bool;
+      Posicionar : Bool;
+      PaletPosicionado : Bool;
+      Evacuar : Bool;
+      PaletEvacuado : Bool;
+      Leer : Bool;
+      Leido : Bool;
+      Escribir : Bool;
+      Escrito : Bool;
+      ErrorRFID : Bool;
+      CodigoError : Byte;
+      DatoLeido : Word;
+      DatoEscribir : Word;
+      Trabajar : Bool;
+      TrabajoHecho : Bool;
+   END_VAR
+
+
+BEGIN
+
+END_DATA_BLOCK
+

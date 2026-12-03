@@ -1,0 +1,72 @@
+﻿FUNCTION_BLOCK "FB_Estacion"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+   VAR 
+      Etapa : Int;
+   END_VAR
+
+
+BEGIN
+	//Bloque que da las ordenes
+	
+	//Forzado: emergencia
+	IF "DB_Senales".Emergencia THEN
+	    #Etapa := 0;
+	END_IF;
+	
+	CASE #Etapa OF
+	    0:  // Reposo
+	        IF ("DB_Senales".CicloManual OR "DB_Senales".CicloAuto) AND ("iPaletIzq" OR "iInd_0") THEN
+	            #Etapa := 1; //Hay cilco y hay palet
+	        ELSIF "DB_Senales".CicloManual AND NOT "iPaletIzq" AND NOT "iInd_0" THEN
+	            #Etapa := 6; //Manual sin palet, directo a fin de ciclo
+	        END_IF;
+	        
+	    1: //Posicionar
+	        IF "DB_Senales".PaletPosicionado THEN
+	            #Etapa := 2;
+	        END_IF;
+	        
+	    2: //leer
+	        IF "DB_Senales".Leido THEN
+	            #Etapa := 3;
+	        ELSIF "DB_Senales".ErrorRFID THEN
+	            #Etapa := 5; //Si hay error al leer, evacuo el palet
+	        END_IF;
+	        
+	    3: //TRabajar
+	        IF "DB_Senales".TrabajoHecho THEN
+	            #Etapa := 4;
+	        END_IF;
+	        
+	    4: //Escribir
+	        IF "DB_Senales".Escrito OR "DB_Senales".ErrorRFID THEN
+	            #Etapa := 5; //Escrito bien o error, se evacua
+	        END_IF;
+	        
+	    5: //Evacuar
+	        IF "DB_Senales".PaletEvacuado THEN
+	            #Etapa := 6;
+	        END_IF;
+	        
+	    6: //Fin de ciclo
+	        IF NOT "DB_Senales".CicloManual THEN
+	            #Etapa := 0;
+	        END_IF;
+	END_CASE;
+	
+	
+	
+	//Acciones
+	"DB_Senales".FinCiclo := ((#Etapa = 0) AND NOT "DB_Senales".CicloManual) OR (#Etapa = 6);
+	"DB_Senales".Posicionar := (#Etapa = 1);
+	"DB_Senales".Leer := (#Etapa = 2);
+	"DB_Senales".Trabajar := (#Etapa = 3);
+	"DB_Senales".Escribir := (#Etapa = 4);
+	"DB_Senales".Evacuar := (#Etapa = 5);
+	
+	
+	
+	
+END_FUNCTION_BLOCK
+

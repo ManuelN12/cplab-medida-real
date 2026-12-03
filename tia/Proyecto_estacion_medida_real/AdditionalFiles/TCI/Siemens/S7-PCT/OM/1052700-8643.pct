@@ -1,0 +1,189 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<PCTProject Version="2.4" PlcID="{1052700-8643}" ProjectType="1" ItemCount="10" ProjectReadPath="" Protection="">
+  <!--No está permitido editar este archivo.
+La aplicación comprueba si el archivo se ha editado y deja de utilizarlo en caso afirmativo.-->
+  <Structure>
+    <RemoteDevice Reference="{1052700-8643}" DDL="/DEVICE/IO-Link/REMOTEIO/SIEMENS/pno_io-link_master/head_module">
+      <Master ModuleReference="{1052689-9707}" DDL="/DEVICE/IO-Link/REMOTEIO/SIEMENS/pno_io-link_master/modules/6ES7-137-6BD00-0BA0/V2.2" />
+    </RemoteDevice>
+  </Structure>
+  <Configuration ItemCount="8">
+    <Item Type="RemoteDevice" ID="{1052700-8643}" DDL="/DEVICE/IO-Link/REMOTEIO/SIEMENS/pno_io-link_master/head_module">
+      <Parameter Name="ConfigObjectType" Value="3" Type="Int32" />
+      <Parameter Name="DeviceReference" Value="{1052700-8643}" Type="String" />
+      <Parameter Name="Identification" Value="{1052700-8643}" Type="String" />
+      <Parameter Name="Name" Value="Rack_0" Type="String" />
+      <Parameter Name="ObjectUUID_LocalIndex" Value="1" Type="String" />
+    </Item>
+    <Item Type="Master" ID="{1052689-9707}" DDL="/DEVICE/IO-Link/REMOTEIO/SIEMENS/pno_io-link_master/modules/6ES7-137-6BD00-0BA0/V2.2">
+      <Parameter Name="ConfigObjectType" Value="5" Type="Int32" />
+      <Parameter Name="ConfigurationWithoutPCT" Value="0" Type="Byte" />
+      <Parameter Name="dataset_1_prm_telegram" Value="0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0" Type="Byte[]" />
+      <Parameter Name="dataset_222_header_input_length" Value="64" Type="Byte" />
+      <Parameter Name="dataset_222_header_output_length" Value="64" Type="Byte" />
+      <Parameter Name="dataset_222_header_port_quality_offset_bit" Value="0" Type="Byte" />
+      <Parameter Name="dataset_222_header_port_quality_offset_byte" Value="255" Type="Byte" />
+      <Parameter Name="dataset_229_master_diag_status" Value="0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0" Type="Byte[]" />
+      <Parameter Name="dataset_231_block_1_hw_revision" Value="4" Type="UInt16" />
+      <Parameter Name="dataset_231_block_1_serial_number" Value="S C-M8DR00452020" Type="String" />
+      <Parameter Name="dataset_231_block_1_sw_revision" Value="1442972161" Type="UInt32" />
+      <Parameter Name="EnablePortQualityInfo" Value="0" Type="Byte" />
+      <Parameter Name="IdentNumber" Value="0" Type="Int32" />
+      <Parameter Name="MasterFreeze" Value="0" Type="Byte" />
+      <Parameter Name="Name" Value="CM 4xIO-Link_1" Type="String" />
+      <Parameter Name="PortQualityInfoLength" Value="4" Type="Byte" />
+      <Parameter Name="ProfinetIOApi" Value="0" Type="Int32" />
+      <Parameter Name="SFMData" Value="&lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-8&quot;?&gt;&lt;PortCollection xmlns=&quot;http://tempuri.org/XMLSchema.xsd&quot;&gt;&lt;PortConfiguration portNumber=&quot;1&quot; portMode=&quot;IO-Link&quot; comment=&quot;&quot;&gt;&lt;DeviceInfo vendorName=&quot;SIEMENS AG&quot; deviceName=&quot;SIMATIC RF210R IO-Link&quot; productName=&quot;SIMATIC RF210R IO-Link&quot; orderNumber=&quot;6GT2 821-1BC32&quot; /&gt;&lt;InputAddressMapping byteOffset=&quot;0&quot; bitOffset=&quot;0&quot; bitLength=&quot;256&quot; /&gt;&lt;OutputAddressMapping byteOffset=&quot;0&quot; bitOffset=&quot;0&quot; bitLength=&quot;256&quot; /&gt;&lt;/PortConfiguration&gt;&lt;PortConfiguration portNumber=&quot;2&quot; portMode=&quot;IO-Link&quot; comment=&quot;&quot;&gt;&lt;DeviceInfo vendorName=&quot;Festo&quot; deviceName=&quot;Didactic-Device&quot; productName=&quot;Didactic-Device&quot; orderNumber=&quot;8038559&quot; /&gt;&lt;InputAddressMapping byteOffset=&quot;32&quot; bitOffset=&quot;0&quot; bitLength=&quot;64&quot; /&gt;&lt;OutputAddressMapping byteOffset=&quot;32&quot; bitOffset=&quot;0&quot; bitLength=&quot;64&quot; /&gt;&lt;/PortConfiguration&gt;&lt;PortConfiguration portNumber=&quot;3&quot; portMode=&quot;Deactivated&quot; comment=&quot;&quot; /&gt;&lt;PortConfiguration portNumber=&quot;4&quot; portMode=&quot;Deactivated&quot; comment=&quot;&quot; /&gt;&lt;/PortCollection&gt;" Type="String" />
+      <Parameter Name="Slot" Value="6" Type="Byte" />
+    </Item>
+    <Item Type="Port" ID="{1052689-9707}1" DDL="/DEVICE/IO-Link/REMOTEIO/SIEMENS/pno_io-link_master/ports/6ES7-137-6BD00-0BA0/V2.2">
+      <Parameter Name="BackupLevel" Value="2" Type="Byte" />
+      <Parameter Name="ConfigObjectType" Value="6" Type="Int32" />
+      <Parameter Name="CycleTimeActual" Value="62" Type="Byte" />
+      <Parameter Name="CycleTimeTarget" Value="60" Type="Byte" />
+      <Parameter Name="data_storage_activation_state" Value="1" Type="Byte" />
+      <Parameter Name="DeviceIDFromHWConfig" Value="0" Type="Int32" />
+      <Parameter Name="ExpectedRevisionID" Value="0" Type="Byte" />
+      <Parameter Name="Identification" Value="{1052689-9707}1" Type="String" />
+      <Parameter Name="InputAddressIsByteLength" Value="1" Type="Byte" />
+      <Parameter Name="InputAddressLength" Value="32" Type="Byte" />
+      <Parameter Name="InspectLevel" Value="3" Type="Byte" />
+      <Parameter Name="IOLinkVersionFromHWConfig" Value="0" Type="Int32" />
+      <Parameter Name="Mode" Value="3" Type="Byte" />
+      <Parameter Name="OutputAddressIsByteLength" Value="1" Type="Byte" />
+      <Parameter Name="OutputAddressLength" Value="32" Type="Byte" />
+      <Parameter Name="port_status" Value="7" Type="Byte" />
+      <Parameter Name="port_status_operate" Value="1" Type="Byte" />
+      <Parameter Name="QualityAddressFromFW" Value="0" Type="Int32" />
+      <Parameter Name="VendorIDFromHWConfig" Value="0" Type="Int32" />
+    </Item>
+    <Item Type="Port" ID="{1052689-9707}2" DDL="/DEVICE/IO-Link/REMOTEIO/SIEMENS/pno_io-link_master/ports/6ES7-137-6BD00-0BA0/V2.2">
+      <Parameter Name="BackupLevel" Value="1" Type="Byte" />
+      <Parameter Name="ConfigObjectType" Value="6" Type="Int32" />
+      <Parameter Name="CycleTimeActual" Value="74" Type="Byte" />
+      <Parameter Name="CycleTimeTarget" Value="60" Type="Byte" />
+      <Parameter Name="data_storage_activation_state" Value="2" Type="Byte" />
+      <Parameter Name="data_storage_download_enable" Value="0" Type="Byte" />
+      <Parameter Name="data_storage_upload_enable" Value="0" Type="Byte" />
+      <Parameter Name="DeviceIDFromHWConfig" Value="0" Type="Int32" />
+      <Parameter Name="ExpectedRevisionID" Value="0" Type="Byte" />
+      <Parameter Name="Identification" Value="{1052689-9707}2" Type="String" />
+      <Parameter Name="InputAddressByteOffset" Value="32" Type="Byte" />
+      <Parameter Name="InputAddressIsByteLength" Value="1" Type="Byte" />
+      <Parameter Name="InputAddressLength" Value="8" Type="Byte" />
+      <Parameter Name="InspectLevel" Value="3" Type="Byte" />
+      <Parameter Name="IOLinkVersionFromHWConfig" Value="0" Type="Int32" />
+      <Parameter Name="Mode" Value="3" Type="Byte" />
+      <Parameter Name="OutputAddressByteOffset" Value="32" Type="Byte" />
+      <Parameter Name="OutputAddressIsByteLength" Value="1" Type="Byte" />
+      <Parameter Name="OutputAddressLength" Value="8" Type="Byte" />
+      <Parameter Name="port_status" Value="7" Type="Byte" />
+      <Parameter Name="port_status_operate" Value="1" Type="Byte" />
+      <Parameter Name="PortNumber" Value="2" Type="Byte" />
+      <Parameter Name="QualityAddressFromFW" Value="0" Type="Int32" />
+      <Parameter Name="VendorIDFromHWConfig" Value="0" Type="Int32" />
+    </Item>
+    <Item Type="Port" ID="{1052689-9707}3" DDL="/DEVICE/IO-Link/REMOTEIO/SIEMENS/pno_io-link_master/ports/6ES7-137-6BD00-0BA0/V2.2">
+      <Parameter Name="BackupLevel" Value="1" Type="Byte" />
+      <Parameter Name="ConfigObjectType" Value="6" Type="Int32" />
+      <Parameter Name="data_storage_download_enable" Value="0" Type="Byte" />
+      <Parameter Name="data_storage_upload_enable" Value="0" Type="Byte" />
+      <Parameter Name="DeviceIDFromHWConfig" Value="0" Type="Int32" />
+      <Parameter Name="ExpectedRevisionID" Value="0" Type="Byte" />
+      <Parameter Name="Identification" Value="{1052689-9707}3" Type="String" />
+      <Parameter Name="IOLinkVersionFromHWConfig" Value="0" Type="Int32" />
+      <Parameter Name="port_status" Value="5" Type="Byte" />
+      <Parameter Name="PortNumber" Value="3" Type="Byte" />
+      <Parameter Name="QualityAddressFromFW" Value="0" Type="Int32" />
+      <Parameter Name="VendorIDFromHWConfig" Value="0" Type="Int32" />
+    </Item>
+    <Item Type="Port" ID="{1052689-9707}4" DDL="/DEVICE/IO-Link/REMOTEIO/SIEMENS/pno_io-link_master/ports/6ES7-137-6BD00-0BA0/V2.2">
+      <Parameter Name="BackupLevel" Value="1" Type="Byte" />
+      <Parameter Name="ConfigObjectType" Value="6" Type="Int32" />
+      <Parameter Name="data_storage_download_enable" Value="0" Type="Byte" />
+      <Parameter Name="data_storage_upload_enable" Value="0" Type="Byte" />
+      <Parameter Name="DeviceIDFromHWConfig" Value="0" Type="Int32" />
+      <Parameter Name="ExpectedRevisionID" Value="0" Type="Byte" />
+      <Parameter Name="Identification" Value="{1052689-9707}4" Type="String" />
+      <Parameter Name="IOLinkVersionFromHWConfig" Value="0" Type="Int32" />
+      <Parameter Name="port_status" Value="5" Type="Byte" />
+      <Parameter Name="PortNumber" Value="4" Type="Byte" />
+      <Parameter Name="QualityAddressFromFW" Value="0" Type="Int32" />
+      <Parameter Name="VendorIDFromHWConfig" Value="0" Type="Int32" />
+    </Item>
+  </Configuration>
+  <IODeviceList ItemCount="2">
+    <IODevice Master="{1052689-9707}" Port="1">
+      <Configuration DDL="/DEVICE/IO-Link/SENSOR/Siemens AG/42_786951/2020-05-29/V11/6GT2 821-1BC32" vendorId="42" deviceId="786951">
+        <Information>
+          <Comment />
+        </Information>
+        <ParameterList>
+          <Parameter Name="ConfigObjectType" Value="7" Type="Int32" />
+          <Parameter Name="DeviceIODD" Value="Siemens-RF210R-20200529-IODD1.1.xml" Type="String" />
+          <Parameter Name="eventCode" Value="0" Type="Int16" />
+          <Parameter Name="eventCodeText" Value="Ningún fallo de funcionamiento" Type="String" />
+          <Parameter Name="eventQualifier" Value="0" Type="Byte" />
+          <Parameter Name="Identification" Value="f65e34a0-c471-44c3-816f-ec1c99773228" Type="String" />
+          <Parameter Name="ME_SUB_DIRECTPARAM_1_10_V_DirectParameters_1_9" Value="42" Type="Byte" />
+          <Parameter Name="ME_SUB_DIRECTPARAM_1_11_V_DirectParameters_1_10" Value="12" Type="Byte" />
+          <Parameter Name="ME_SUB_DIRECTPARAM_1_12_V_DirectParameters_1_11" Value="2" Type="Byte" />
+          <Parameter Name="ME_SUB_DIRECTPARAM_1_13_V_DirectParameters_1_12" Value="7" Type="Byte" />
+          <Parameter Name="Name" Value="SIMATIC RF210R IO-Link" Type="String" />
+          <Parameter Name="ret_CheckDeviceIdentification" Value="1" Type="Byte" />
+          <Parameter Name="TabIndex" Value="1" Type="Int32" />
+          <Parameter Name="V_DetailedDeviceStatusDisplay[0]" Value="Ningún fallo de funcionamiento" Type="String" />
+          <Parameter Name="V_DetailedDeviceStatusDisplay_ArrayElement" Value="Ningún fallo de funcionamiento" Type="String" />
+          <Parameter Name="V_DirectParameters_1_10" Value="12" Type="Byte" />
+          <Parameter Name="V_DirectParameters_1_11" Value="2" Type="Byte" />
+          <Parameter Name="V_DirectParameters_1_12" Value="7" Type="Byte" />
+          <Parameter Name="V_DirectParameters_1_9" Value="42" Type="Byte" />
+          <Parameter Name="V_PRM_READER_2" Value="8" Type="Byte" />
+          <Parameter Name="V_SystemCommand" Value="5" Type="Byte" />
+        </ParameterList>
+      </Configuration>
+    </IODevice>
+    <IODevice Master="{1052689-9707}" Port="2">
+      <Configuration DDL="/DEVICE/IO-Link/SENSOR/FESTO_AG/333_7341057/2016-05-06/V11/8038559" vendorId="333" deviceId="7341057">
+        <Information>
+          <Comment />
+        </Information>
+        <ParameterList>
+          <Parameter Name="ConfigObjectType" Value="7" Type="Int32" />
+          <Parameter Name="DeviceIODD" Value="Festo-Didactic-Device_2-20160506-IODD1.1.xml" Type="String" />
+          <Parameter Name="Identification" Value="f9019279-52b7-43b6-94e1-de4bfc650478" Type="String" />
+          <Parameter Name="Name" Value="Didactic-Device" Type="String" />
+          <Parameter Name="ret_CheckDeviceIdentification" Value="1" Type="Byte" />
+          <Parameter Name="TabIndex" Value="0" Type="Int32" />
+          <Parameter Name="V_DirectParameters_1_10" Value="112" Type="Byte" />
+          <Parameter Name="V_DirectParameters_1_11" Value="4" Type="Byte" />
+          <Parameter Name="V_DirectParameters_1_12" Value="1" Type="Byte" />
+          <Parameter Name="V_DirectParameters_1_8" Value="1" Type="Byte" />
+          <Parameter Name="V_DirectParameters_1_9" Value="77" Type="Byte" />
+        </ParameterList>
+      </Configuration>
+    </IODevice>
+  </IODeviceList>
+  <Signature xmlns="http://www.w3.org/2000/09/xmldsig#">
+    <SignedInfo>
+      <CanonicalizationMethod Algorithm="http://www.w3.org/TR/2001/REC-xml-c14n-20010315" />
+      <SignatureMethod Algorithm="http://www.w3.org/2001/04/xmldsig-more#rsa-sha256" />
+      <Reference URI="">
+        <Transforms>
+          <Transform Algorithm="http://www.w3.org/2000/09/xmldsig#enveloped-signature" />
+        </Transforms>
+        <DigestMethod Algorithm="http://www.w3.org/2001/04/xmlenc#sha256" />
+        <DigestValue>XLMxrkN21bT195tyPnAvC1MLF6c26RkVU3o9K694SH8=</DigestValue>
+      </Reference>
+    </SignedInfo>
+    <SignatureValue>MIZ83k3DYwbGhH63hVdSF8iSCn/3m3y+SkjPsMQa9Au0HQZjxh3/RFkHICgbYvAvKrLcgPS8uNwNGbFVCX4FnVP79HNBIB35ir4lS6jjQD5YK5HkssKSZVH39yUpKYxTdmei82788Eh1lY4qCGC0JsQzyktDeuzE1GmtXydrYTc=</SignatureValue>
+    <KeyInfo>
+      <KeyValue>
+        <RSAKeyValue>
+          <Modulus>4xo8qQdB2hQsVofkg02EyHWqmjcCdL/URVh8lkLuMnVz5dVQDFbNEGkmDs1y/hn1oNSCAN1LE7Vclayr4Hu3Cwhbt2QtpMlJH7pDzLaHJAUuiOlGseYB/oDXnL00TYK4lHE1eIFYEgXJziixY1t2+w5HKB0kT+jGlXouDggGqM0=</Modulus>
+          <Exponent>AQAB</Exponent>
+        </RSAKeyValue>
+      </KeyValue>
+    </KeyInfo>
+  </Signature>
+</PCTProject>

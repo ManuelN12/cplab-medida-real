@@ -1,0 +1,29 @@
+# ---- TIA Portal: temporales y cachés (TIA Portal los regenera solo) ----
+tia/**/TMP/
+tia/**/Logs/
+tia/**/IM/SearchIndex/
+*.db-journal
+
+# Proyectos archivados y comprimidos: se guardan fuera del repositorio
+*.zap*
+*.zip
+
+# ---- Material del profesor, de Siemens/Festo y de compañeros (no se publica) ----
+LibCECC*/
+*.zal*
+*.al1*
+*.al2*
+IODDs/
+*.modx
+muaeci_*.py
+RFID_manual.py
+IP_PLC.txt
+*CIROS_senales*.xlsx
+Memoria*RFID*.xlsx
+3_Medida*.pdf
+*Measuring*.pdf
+
+# ---- Sistema ----
+Thumbs.db
+desktop.ini
+.DS_Store

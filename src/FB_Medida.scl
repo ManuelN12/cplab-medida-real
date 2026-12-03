@@ -1,0 +1,79 @@
+﻿FUNCTION_BLOCK "FB_Medida"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+   VAR 
+      Etapa : Int;
+      T_Estable {InstructionName := 'TON_TIME'; LibVersion := '1.0'; S7_SetPoint := 'False'} : TON_TIME;   // Temporizador de 400 ms de la etapa 1
+      AlturaBG2 { S7_SetPoint := 'True'} : Real;   // Altura medida por BG2
+      AlturaBG3 : Real;   // Altura medida por BG3
+      Dif : Real;   // AlturaBG3 - AlturaBG2
+      PiezaOK : Bool;   // Resultado guardado: pieza bien
+      PiezaMal : Bool;   // Resultado guardado: pieza mal
+      Codigo : Int;   // Dato para el tag, antes de pasarlo a word
+   END_VAR
+
+
+BEGIN
+	//Temporizador de medida: 400 ms en la etapa 1 para que la medida sea estable
+	#T_Estable(IN := (#Etapa = 1),
+	           PT := T#400ms);
+	
+	//Forzado. Emergencia: a reposo y se borra el resultado
+	IF "DB_Senales".Emergencia THEN
+	    #Etapa := 0;
+	    #PiezaOK := FALSE;
+	    #PiezaMal := FALSE;
+	END_IF;
+	
+	
+	CASE #Etapa OF
+	    0:  //Reposo: espera la orden de la Estacion
+	        IF "DB_Senales".Trabajar THEN
+	            #Etapa := 1;
+	        END_IF;
+	    1:  //Midiendo
+	        IF #T_Estable.Q THEN
+	            #Etapa := 2;
+	        END_IF;
+	    2:  //Medida hecha
+	        IF NOT "DB_Senales".Trabajar THEN
+	            #Etapa := 0;
+	        END_IF;
+	END_CASE;
+	
+	//Acciones
+	"oLuzAmarilla" := (#Etapa = 1);
+	"DB_Senales".TrabajoHecho := (#Etapa = 2);
+	
+	//Etapa 1: borrar el resultado anterior y convertir RAW a altura (recta por dos puntos)
+	//En la maquina real el valor llega en 12 bits: AND 16#0FFF quita los 4 bits de arriba
+	IF #Etapa = 1 THEN
+	    #PiezaOK := FALSE;
+	    #PiezaMal := FALSE;
+	    #AlturaBG2 := 8.08 + (INT_TO_REAL(WORD_TO_INT("iwBG2" AND 16#0FFF)) - 780.0) * (26.40 - 8.08) / (2541.0 - 780.0);
+	    #AlturaBG3 := 8.08 + (INT_TO_REAL(WORD_TO_INT("iwBG3" AND 16#0FFF)) - 780.0) * (26.78 - 8.08) / (2551.0 - 780.0);
+	    #Dif := #AlturaBG3 - #AlturaBG2;
+	END_IF;
+	
+	//Etapa 2: decidir y preparar el dato para el tag RFID
+	//Pieza buena: la fibra ve la tapa y la diferencia esta en el rango
+	IF #Etapa = 2 THEN
+	    #PiezaOK := "iPiezaEnPosicion" AND (#Dif >= 1.0) AND (#Dif <= 2.2);
+	    #PiezaMal := NOT #PiezaOK;
+	    #Codigo := REAL_TO_INT(#Dif * 100.0);              //1,52 -> 152 ; -0,31 -> -31
+	    "DB_Senales".DatoEscribir := INT_TO_WORD(#Codigo);
+	END_IF;
+	
+	//Borrar el resultado cuando el palet ya ha salido de la estacion
+	IF "DB_Senales".PaletEvacuado THEN
+	    #PiezaOK := FALSE;
+	    #PiezaMal := FALSE;
+	END_IF;
+	
+	//Pilotos: dependen del resultado guardado, no de la etapa
+	"oLuzVerde" := #PiezaOK;
+	"oLuzRoja" := #PiezaMal AND "Clock_1Hz";
+	
+	
+END_FUNCTION_BLOCK
+

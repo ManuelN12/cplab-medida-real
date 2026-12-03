@@ -1,0 +1,75 @@
+﻿FUNCTION_BLOCK "FB_Modos"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+   VAR 
+      Etapa : Int;
+      MarchaAnt : Bool;
+      RearmeAnt : Bool;
+   END_VAR
+
+   VAR_TEMP 
+      FlancoMarcha : Bool;
+      FlancoRearme : Bool;
+   END_VAR
+
+
+BEGIN
+	//Flancos subidas
+	#FlancoMarcha := "iMarcha" AND NOT #MarchaAnt;
+	#MarchaAnt := "iMarcha";
+	#FlancoRearme := "iRearme" AND NOT #RearmeAnt;
+	#RearmeAnt := "iRearme";
+	
+	//1. Forzado: Seta pulsada desde cualquier etapa -> 5
+	IF NOT "iSeta" THEN
+	    #Etapa := 5;// Statement section IF
+	END_IF;
+	
+	
+	CASE #Etapa OF
+	    0:  // Sin rearmar
+	        IF #FlancoRearme AND "iSeta" THEN
+	            #Etapa := 1;
+	        END_IF;
+	        
+	    1: //Preparado
+	        IF #FlancoMarcha AND NOT "iAutoMan" AND ("iPaletIzq" OR "iPaletPosicionado") THEN
+	            #Etapa := 2; //Ciclo manual
+	        ELSIF #FlancoMarcha AND "iAutoMan" THEN
+	            #Etapa := 3; //Ciclo automatico
+	        END_IF;
+	        
+	    2: //Ciclo manual
+	        IF "DB_Senales".FinCiclo THEN
+	            #Etapa := 1;
+	        END_IF;
+	        
+	    3: //Ciclo automatico
+	        IF NOT "iParo" THEN //Paro es NC: 0 = pulsado
+	            #Etapa := 4;
+	        END_IF;
+	        
+	    4: //Parando
+	        IF "DB_Senales".FinCiclo THEN
+	            #Etapa := 1;
+	        END_IF;
+	        
+	    5: //Emergencia
+	        IF "iSeta" THEN
+	            #Etapa := 0;
+	        END_IF;
+	END_CASE;
+	
+	
+	//Acciones
+	"DB_Senales".Emergencia := (#Etapa = 5);
+	"DB_Senales".CicloManual := (#Etapa= 2);
+	"DB_Senales".CicloAuto := (#Etapa = 3);
+	
+	"oRearmeLuz" := (#Etapa = 0);
+	"oMarchaLuz" := (#Etapa = 1) AND ("iAutoMan" OR "iPaletIzq" OR "iPaletPosicionado");
+	"oQ1" := (#Etapa = 3)OR(#Etapa=4);
+	"oQ2" := (#Etapa = 5);
+	
+END_FUNCTION_BLOCK
+
